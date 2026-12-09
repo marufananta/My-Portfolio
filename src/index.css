@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: #0f172a;
+    background-color: #f6f8fb;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle architectural top-edge gradient accents inspired by precision network hardware */
+.card-accent-blue::before,
+.card-accent-teal::before,
+.card-accent-amber::before,
+.card-accent-slate::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
+}
+
+.card-accent-blue::before {
+  background: linear-gradient(90deg, #1d4ed8 0%, #0ea5e9 100%);
+}
+
+.card-accent-teal::before {
+  background: linear-gradient(90deg, #0d9488 0%, #10b981 100%);
+}
+
+.card-accent-amber::before {
+  background: linear-gradient(90deg, #d97706 0%, #f59e0b 100%);
+}
+
+.card-accent-slate::before {
+  background: linear-gradient(90deg, #1e293b 0%, #0284c7 100%);
+}
+
+.hero-headline-accent {
+  background: linear-gradient(90deg, #2dd4bf 0%, #34d399 48%, #f59e0b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.cta-gradient {
+  background: linear-gradient(100deg, #1d4ed8 0%, #0d9488 100%);
+}
+
+.cta-gradient:hover {
+  background: linear-gradient(100deg, #1e40af 0%, #0f766e 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
